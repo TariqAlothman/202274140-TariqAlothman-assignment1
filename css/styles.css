@@ -7,6 +7,15 @@
     --border: #ddd3c6;
 }
 
+body.dark-mode {
+    --bg: #1c1a17;
+    --surface: #24211d;
+    --text: #f0e7d9;
+    --muted: #c3b8a9;
+    --accent: #d6784b;
+    --border: #4b4339;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -15,8 +24,9 @@ body {
     margin: 0;
     font-family: "Georgia", "Times New Roman", serif;
     color: var(--text);
-    background: linear-gradient(180deg, #f8f4ee 0%, var(--bg) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 75%, white) 0%, var(--bg) 100%);
     line-height: 1.6;
+    transition: background 180ms ease, color 180ms ease;
 }
 
 header,
@@ -29,6 +39,38 @@ footer {
 header {
     padding: 2rem 0 1.5rem;
     border-bottom: 1px solid var(--border);
+    position: relative;
+}
+
+
+#theme-toggle {
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    border-radius: 8px;
+    padding: 0.25rem;
+    cursor: pointer;
+    position: absolute;
+    top: 2rem;
+    right: 0;
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+#theme-toggle img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+
+#theme-toggle:hover {
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+#theme-toggle:focus {
+    outline: 2px solid color-mix(in srgb, var(--accent) 45%, white);
+    outline-offset: 2px;
 }
 
 h1,
@@ -44,7 +86,7 @@ h1 {
 
 h2 {
     font-size: 1.4rem;
-    color: #2c241d;
+    color: var(--text);
 }
 
 main {
@@ -97,7 +139,7 @@ a:hover {
     padding: 0.6rem 0.7rem;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fff;
+    background: var(--surface);
     color: var(--text);
     font: inherit;
 }
@@ -165,3 +207,7 @@ footer {
         font-size: 1.25rem;
     }
 }
+
+
+
+
